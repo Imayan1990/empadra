@@ -1,0 +1,35 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    platform: empadra
+
+scrape_configs:
+  - job_name: empadra-api-gateway
+    static_configs:
+      - targets: ["api_gateway:8000"]
+    metrics_path: /metrics
+
+  - job_name: empadra-historian
+    static_configs:
+      - targets: ["historian:8080"]
+    metrics_path: /metrics
+
+  - job_name: empadra-edge-agent
+    static_configs:
+      - targets: ["edge_agent:8080"]
+    metrics_path: /metrics
+
+  - job_name: empadra-analytics-engine
+    static_configs:
+      - targets: ["analytics_engine:8002"]
+    metrics_path: /metrics
+
+  - job_name: redpanda
+    static_configs:
+      - targets: ["redpanda:9644"]
+    metrics_path: /metrics
+
+  - job_name: timescaledb
+    static_configs:
+      - targets: ["timescaledb:9187"]
